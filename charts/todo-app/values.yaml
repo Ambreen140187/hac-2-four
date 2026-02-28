@@ -1,0 +1,49 @@
+# Values for the todo-app umbrella chart
+
+# Secrets configuration
+secrets:
+  cohereApiKey: "your-cohere-api-key-here"
+  databaseUrl: "sqlite:///./todo_app.db"
+  betterAuthSecret: "uEv9dldhqNUyoa5ZbamwyTa0kHP014pO"
+
+todo-frontend:
+  replicaCount: 1
+  image:
+    repository: todo-frontend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 3000
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/rewrite-target: /
+    hosts:
+      - host: todo-frontend.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
+
+todo-backend:
+  replicaCount: 1
+  image:
+    repository: todo-backend
+    pullPolicy: IfNotPresent
+    tag: "latest"
+  service:
+    type: ClusterIP
+    port: 8000
+  ingress:
+    enabled: true
+    className: nginx
+    annotations:
+      nginx.ingress.kubernetes.io/rewrite-target: /
+    hosts:
+      - host: todo-backend.local
+        paths:
+          - path: /
+            pathType: Prefix
+    tls: []
